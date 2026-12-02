@@ -1,4 +1,4 @@
-# Bilan énergie, coût et CO2 du travail local (2026-11-24)
+# Bilan énergie, coût et CO2 du travail local (mis à jour à la fin des deux livres)
 
 Généré par `python bilan_energie.py`. Local : durées réelles x puissance (GPU 201 W mesuré à pleine charge, CPU estimé 27 W, soit 228 W ; le reste du PC est ignoré, décision de l'auteur). Électricité : 0.2001 €/kWh (tarif réglementé Base TTC), CO2 France 52 g/kWh. Cloud : hypothèses en tête de `bilan_energie.py`.
 
@@ -34,36 +34,41 @@ Sous-total écarté : 5273 Wh, 1.06 €, 0.27 kg CO2. Les essais d'anneau, d'yeu
 | histoire 1 | 74 | 1.21 h | 276 | 8 | 3.7 | 34.4 |
 | histoire 2 | 75 | 2.96 h | 675 | 10 | 9.0 | 67.5 |
 | histoire 3 | 66 | 1.27 h | 290 | 19 | 4.4 | 15.3 |
-| **Total** | 215 | 5.44 h | **1240** | 37 | 5.8 | 33.5 |
+| histoire 4 | 57 | 1.29 h | 293 | 16 | 5.1 | 18.3 |
+| histoire 5 | 98 | 1.72 h | 391 | 23 | 4.0 | 17.0 |
+| histoire 6 | 35 | 1.36 h | 310 | 8 | 8.9 | 38.7 |
+| histoire 7 | 59 | 2.03 h | 464 | 7 | 7.9 | 66.3 |
+| image du titre et couvertures | 49 | 1.86 h | 424 | 3 | 8.7 | 141.3 |
+| **Total** | 513 | 13.69 h | **3123** | 94 | 6.1 | 33.2 |
 
-Mesure directe de l'histoire 03 (échantillonneur, 60 images) : 3,5 Wh par image, ce qui confirme le calcul par les durées.
+Mesure directe de l'histoire 03 (échantillonneur, 60 images) : 3,5 Wh par image, ce qui confirme le calcul par les durées. La dernière ligne compte l'image sous le titre et les couvertures (3 images utilisées).
 
 ### Coût d'une image : sans LoRA, avec LoRA
 
 | Cas | Wh par image | € | g CO2 (France) |
 |---|---|---|---|
-| Dessin depuis une photo, sans LoRA, par image UTILISÉE (candidats compris) | 33.5 | 0.0067 | 1.7 |
-| Dessin depuis une photo, par image générée | 5.8 | 0.0012 | 0.3 |
+| Dessin depuis une photo, sans LoRA, par image UTILISÉE (candidats compris) | 33.2 | 0.0066 | 1.7 |
+| Dessin depuis une photo, par image générée | 6.1 | 0.0012 | 0.3 |
 | Image par LoRA, coût marginal (une génération avec le modèle fusionné) | 6.0 | 0.0012 | 0.3 |
-| Image par LoRA, coût amorti (les 4 LoRA retenus ÷ 3 images de livre qui en viennent) | 4110 | 0.82 | 214 |
+| Image par LoRA, coût amorti (les 4 LoRA retenus ÷ 10 images de livre qui en viennent) | 1233 | 0.25 | 64 |
 
 | LoRA | Dessins générés / gardés pour le jeu | Énergie totale (Wh) | Images de livre issues du LoRA | Wh par image de livre |
 |---|---|---|---|---|
-| personnage 1 | 192 / 33 | 2802 | 1 | 2802 |
-| personnage 2 | 141 / 37 | 2873 | 1 | 2873 |
+| personnage 1 | 192 / 33 | 2802 | 5 | 560 |
+| personnage 2 | 141 / 37 | 2873 | 5 | 575 |
 | personnage 3 | 126 / 35 | 2784 | 1 | 2784 |
 | personnage 4 | 150 / 38 | 3872 | 1 | 3872 |
 
-Avec une seule image de livre par LoRA, une image par LoRA coûte 713 fois plus d'énergie qu'un dessin depuis photo, alors que leur coût marginal est le même (6.0 contre 5.8 Wh). Le LoRA ne se justifie donc pas par l'énergie mais par la cohérence du personnage ; son coût fixe (3083 Wh en moyenne) ne devient négligeable qu'avec plusieurs centaines d'images du même personnage (il en vaut 534 dessins depuis photo).
+Avec 10 images de livre issues des LoRA, une image par LoRA coûte 203 fois plus d'énergie qu'un dessin depuis photo, alors que leur coût marginal est le même (6.0 contre 6.1 Wh). Le LoRA ne se justifie donc pas par l'énergie mais par la cohérence du personnage ; son coût fixe (3083 Wh en moyenne) ne devient négligeable qu'avec plusieurs centaines d'images du même personnage (il en vaut 506 dessins depuis photo).
 
 ## 3. Texte (modèles Ollama locaux) : production et mise au point
 
-La **mise au point** regroupe les bancs de modèles et de prompts, les essais de fidélité de l'histoire 01 et les anciens runs de livre ; la **production** regroupe le texte réellement livré (histoires 02 et 03, texte final de l'histoire 01).
+La **mise au point** regroupe les bancs de modèles et de prompts, les essais de fidélité de l'histoire 01 et les anciens runs de livre ; la **production** regroupe le texte réellement livré (histoires 02 à 06, texte final de l'histoire 01, correction finale des livres).
 
 | | Appels | Calcul (h) | Tokens entrée / sortie (M) | Énergie (Wh) | € | kg CO2 | Cloud Sonnet 5 ($) |
 |---|---|---|---|---|---|---|---|
-| production | 399 | 1.4 | 0.16 / 0.05 | 94 | 0.02 | 0.005 | 0.8 |
-| mise au point | 4733 | 19.9 | 1.48 / 0.49 | 1297 | 0.26 | 0.067 | 7.8 |
+| production | 777 | 3.8 | 0.39 / 0.10 | 249 | 0.05 | 0.013 | 1.8 |
+| mise au point | 6335 | 31.4 | 2.21 / 0.82 | 2042 | 0.41 | 0.106 | 12.7 |
 
 65 W de moyenne mesurée sur le texte de l'histoire 03 ; 3,5 caractères par token ; tokens de réflexion non comptés ; appels sans journal absents.
 
@@ -74,15 +79,15 @@ La **mise au point** regroupe les bancs de modèles et de prompts, les essais de
 | **MISE AU POINT** |  |  |  |
 | LoRA retenus (entraînement, jeux, tests) | 12331 | 2.47 | 0.641 |
 | Essais écartés (LoRA remplacés, jeux erronés, essais d'images de l'histoire 1) | 5273 | 1.06 | 0.274 |
-| Bancs et essais de texte | 1297 | 0.26 | 0.067 |
-| Sous-total mise au point | 18901 | 3.78 | 0.983 |
+| Bancs et essais de texte | 2042 | 0.41 | 0.106 |
+| Sous-total mise au point | 19646 | 3.93 | 1.022 |
 | **USAGE** |  |  |  |
-| Images des 3 histoires (candidats compris) | 1240 | 0.25 | 0.064 |
-| Texte livré | 94 | 0.02 | 0.005 |
-| Sous-total usage | 1334 | 0.27 | 0.069 |
-| **Total** | **20235** (20.2 kWh) | **4.05** | **1.05** |
+| Images des livres (candidats compris) | 3123 | 0.62 | 0.162 |
+| Texte livré | 249 | 0.05 | 0.013 |
+| Sous-total usage | 3372 | 0.67 | 0.175 |
+| **Total** | **23018** (23.0 kWh) | **4.61** | **1.20** |
 
-Usage : 445 Wh (0.089 €, 23 g CO2) par histoire en moyenne. La mise au point (18.9 kWh) représente 93 % du total : c'est un coût unique qui se dilue sur les histoires suivantes, alors que l'usage seul est faible.
+Usage : 482 Wh (0.096 €, 25 g CO2) par histoire en moyenne. La mise au point (19.6 kWh) représente 85 % du total : c'est un coût unique qui se dilue sur les histoires suivantes, alors que l'usage seul est faible.
 
 ## 5. Même travail dans le cloud (hypothèses)
 
@@ -90,9 +95,9 @@ Usage : 445 Wh (0.089 €, 23 g CO2) par histoire en moyenne. La mise au point (
 
 | | Local (€ TTC) | Cloud ($ HT) | Cloud (€ HT) | Cloud (€ TTC) |
 |---|---|---|---|---|
-| Mise au point | 3.78 | 68 | 61 | 73 |
-| Usage (3 histoires) | 0.27 | 8 | 7 | 8 |
-| **Total** | **4.05** | **75** | **68** |
+| Mise au point | 3.93 | 72 | 65 | 78 |
+| Usage (les deux livres) | 0.67 | 18 | 16 | 19 |
+| **Total** | **4.61** | **90** | **81** |
 
 Détail de la mise au point, entraînement séparé de l'usage (LoRA retenus et écartés confondus) :
 
@@ -102,89 +107,89 @@ Détail de la mise au point, entraînement séparé de l'usage (LoRA retenus et 
 | LoRA, dessins du jeu | 1594 | 0.32 | 734 à 1468 | 19.2 |
 | LoRA, tests | 3425 | 0.69 | 1577 à 3153 | 18.5 |
 | essais d'images de l'histoire 1 | 85 | 0.02 | 39 à 78 | 0.9 |
-| Texte, bancs et essais | 1297 | 0.26 | 1136 à 1609 | 7.8 |
-| **Usage** : images des livres | 1240 | 0.25 | 571 à 1142 | 6.8 |
-| **Usage** : texte livré | 94 | 0.02 | 96 à 136 | 0.8 |
+| Texte, bancs et essais | 2042 | 0.41 | 1520 à 2154 | 12.7 |
+| **Usage** : images des livres | 3123 | 0.62 | 1438 à 2875 | 16.2 |
+| **Usage** : texte livré | 249 | 0.05 | 186 à 264 | 1.8 |
 
-- **Scénario B, location d'un GPU** (RunPod, H100 SXM à 3.99 $/h, facturé à la seconde ; mêmes outils qu'en local, H100 4 à 8 fois plus rapide) : mise au point 41 à 81 € TTC (images et LoRA, hors texte), usage 3 à 6 € TTC. Hors stockage des modèles (environ 340 Go, facturé à part) et temps de démarrage, qui augmenteraient ce chiffre.
-- Les deux scénarios (API par image chez fal.ai, location de GPU) donnent un ordre de grandeur voisin pour la mise au point : 49 à 90 € TTC, contre 3.78 € en local.
+- **Scénario B, location d'un GPU** (RunPod, H100 SXM à 3.99 $/h, facturé à la seconde ; mêmes outils qu'en local, H100 4 à 8 fois plus rapide) : mise au point 41 à 81 € TTC (images et LoRA, hors texte), usage 7 à 15 € TTC. Hors stockage des modèles (environ 340 Go, facturé à part) et temps de démarrage, qui augmenteraient ce chiffre.
+- Les deux scénarios (API par image chez fal.ai, location de GPU) donnent un ordre de grandeur voisin pour la mise au point : 54 à 95 € TTC, contre 3.93 € en local.
 
 - **Énergie** (images et entraînements ; texte cloud : 0,24 à 0,34 Wh par requête, sources en bas, probablement sous-estimé car nos requêtes sont plus longues qu'une requête médiane) : un H100 de 700 W x PUE 1.2 est supposé 4 à 8 fois plus rapide que la RTX 5070.
 
 | Énergie (Wh) | Local | Cloud, 8 fois plus rapide | Cloud, 4 fois plus rapide |
 |---|---|---|---|
 | Mise au point (LoRA, essais écartés ; sans texte) | 17605 | 7932 | 15865 |
-| Usage (images des livres ; sans texte) | 1240 | 571 | 1142 |
-| CO2 total (kg) : France en local (52 g/kWh), États-Unis dans le cloud (384 g/kWh, lieu supposé) | 0.98 | 3.27 | 6.53 |
-| CO2 du texte (kg) : bancs et essais / texte livré | 0.067 / 0.005 | 0.436 à 0.618 / 0.037 à 0.052 | même fourchette (0,24 à 0,34 Wh par requête) |
+| Usage (images des livres ; sans texte) | 3123 | 1438 | 2875 |
+| CO2 total (kg) : France en local (52 g/kWh), États-Unis dans le cloud (384 g/kWh, lieu supposé) | 1.08 | 3.60 | 7.20 |
+| CO2 du texte (kg) : bancs et essais / texte livré | 0.106 / 0.013 | 0.584 à 0.827 / 0.072 à 0.101 | même fourchette (0,24 à 0,34 Wh par requête) |
 
 Pour le texte cloud, Google publie 0,03 g CO2e par requête médiane avec une comptabilité « marché » (électricité renouvelable achetée, réseau net à 94 g/kWh en 2024) ; ici le texte est compté comme le reste du cloud, au réseau américain moyen (384 g/kWh), soit 0.09 à 0.13 g par requête : l'écart avec les 0,03 g de Google vient uniquement de la méthode de comptabilité.
 
 ## 6. Scénario sans LoRA : toutes les images viennent de photos
 
-Hypothèse : les 3 images de livre dessinées par un LoRA auraient été tirées de photos, comme les 34 autres : aucun entraînement, aucun jeu de dessins, aucun test de LoRA, aucun essai écarté. Chaque image de remplacement coûte comme une image moyenne des livres (33.5 Wh avec ses candidats, soit 5.8 dessins générés par image utilisée). Le texte reste identique (bancs et production). Chiffre légèrement surestimé, car les images de LoRA déjà générées sont peut-être comptées dans les images des livres.
+Hypothèse : les 10 images de livre dessinées par un LoRA auraient été tirées de photos, comme les 84 autres : aucun entraînement, aucun jeu de dessins, aucun test de LoRA, aucun essai écarté. Chaque image de remplacement coûte comme une image moyenne des livres (33.2 Wh avec ses candidats, soit 5.5 dessins générés par image utilisée). Le texte reste identique (bancs et production). Chiffre légèrement surestimé, car les images de LoRA déjà générées sont peut-être comptées dans les images des livres.
 
 | | Local | Cloud A : API fal.ai | Cloud B : location de GPU |
 |---|---|---|---|
-| **Avec LoRA** (bilan complet) : € TTC | 4.05 | 81 | 53 à 97 |
-| **Sans LoRA** : € TTC | 0.56 | 18 | 13 à 16 |
-| Sans LoRA : énergie (kWh) | 2.82 | 1.89 à 3.06 | idem A |
-| Sans LoRA : CO2 (kg) | 0.15 (France) | 0.73 à 1.17 (États-Unis) | idem A |
+| **Avec LoRA** (bilan complet) : € TTC | 4.61 | 98 | 64 à 112 |
+| **Sans LoRA** : € TTC | 1.17 | 36 | 24 à 32 |
+| Sans LoRA : énergie (kWh) | 5.83 | 3.34 à 5.68 | idem A |
+| Sans LoRA : CO2 (kg) | 0.30 (France) | 1.28 à 2.18 (États-Unis) | idem A |
 
-Sans LoRA, le local coûte 0.56 € au lieu de 4.05 € (86 % d'énergie en moins) ; le cloud passe de 81 € à 18 € (API) : les LoRA représentent 86 % de l'énergie du bilan pour 3 images de livre sur 37. Ils se justifient par la cohérence des personnages et par le choix de ne pas dépendre de photos, pas par le coût.
+Sans LoRA, le local coûte 1.17 € au lieu de 4.61 € (75 % d'énergie en moins) ; le cloud passe de 98 € à 36 € (API) : les LoRA représentent 75 % de l'énergie du bilan pour 10 images de livre sur 94. Ils se justifient par la cohérence des personnages et par le choix de ne pas dépendre de photos, pas par le coût.
 
 ## 7. Transfert de données : télécharger les modèles en local, contre l'usage du cloud
 
 - **Local** : environ 337 Go de modèles présents (ComfyUI 114 Go hors fusions + 72 Go d'encodeurs + 6 Go divers, Ollama 145 Go), téléchargés une fois ; minimum, car des modèles supprimés (Mistral Small 4, 58 Go, etc.) ont aussi été téléchargés. Les fusions (82 Go) sont calculées en local, non téléchargées.
-- **Cloud** : environ 8 Go à transférer pour le même travail (photos et jeux envoyés, 1358 images reçues à 2 Mo, 4 LoRA récupérés), les modèles restant chez le fournisseur.
+- **Cloud** : environ 9 Go à transférer pour le même travail (photos et jeux envoyés, 1656 images reçues à 2 Mo, 4 LoRA récupérés), les modèles restant chez le fournisseur.
 - Intensité du transfert : **central 0.02 kWh/Go** (Arcep 2026, données 2024, réseau fixe français, hypothèse de 200 Go par mois et par abonnement), haut 0.05 (avec les box), bas 0.0013 (extrapolation d'Aslan 2015). Le coût d'un transfert = Go transférés x kWh par Go, puis x g de CO2 par kWh.
 
 | Intensité | Local, téléchargement (kWh) | Cloud, transferts (kWh) | CO2 local (kg, France) | CO2 cloud (kg, France) |
 |---|---|---|---|---|
 | bas (0.0013 kWh/Go) | 0.44 | 0.01 | 0.023 | 0.001 |
-| central (0.02 kWh/Go) | 6.74 | 0.16 | 0.350 | 0.008 |
-| haut (0.05 kWh/Go) | 16.85 | 0.40 | 0.876 | 0.021 |
+| central (0.02 kWh/Go) | 6.74 | 0.17 | 0.350 | 0.009 |
+| haut (0.05 kWh/Go) | 16.85 | 0.43 | 0.876 | 0.022 |
 
 Le téléchargement des modèles est un coût unique, amorti sur tous les livres futurs ; il est à comparer au total local ci-dessus. Le cloud supprime ce coût mais le répète à chaque usage, en bien plus petit.
 
 ## 8. Totaux avec les transferts de données (énergie et CO2)
 
-Les prompts, les photos envoyées, les images reçues ou affichées par internet et les modèles téléchargés sont comptés comme le reste : 337 Go pour le local (modèles, une fois), 8 Go pour le cloud (1358 images reçues à 2 Mo, photos et jeux envoyés, 4 LoRA récupérés, texte). Réseau compté au facteur français (52 g/kWh), énergie du réseau seulement (aucun euro : l'abonnement internet est forfaitaire). Le trafic de l'orchestration par Claude Code est identique dans les deux scénarios et exclu.
+Les prompts, les photos envoyées, les images reçues ou affichées par internet et les modèles téléchargés sont comptés comme le reste : 337 Go pour le local (modèles, une fois), 9 Go pour le cloud (1656 images reçues à 2 Mo, photos et jeux envoyés, 4 LoRA récupérés, texte). Réseau compté au facteur français (52 g/kWh), énergie du réseau seulement (aucun euro : l'abonnement internet est forfaitaire). Le trafic de l'orchestration par Claude Code est identique dans les deux scénarios et exclu.
 
 | Intensité du transfert | Local : énergie totale (kWh) | Local : CO2 (kg) | Cloud : énergie totale (kWh) | Cloud : CO2 (kg) |
 |---|---|---|---|---|
-| bas (0.0013 kWh/Go) | 20.7 | 1.07 | 9.7 à 18.8 | 3.74 à 7.20 |
-| central (0.02 kWh/Go) | 27.0 | 1.40 | 9.9 à 18.9 | 3.75 à 7.21 |
-| haut (0.05 kWh/Go) | 37.1 | 1.93 | 10.1 à 19.1 | 3.76 à 7.22 |
+| bas (0.0013 kWh/Go) | 23.5 | 1.22 | 11.1 à 21.2 | 4.25 à 8.13 |
+| central (0.02 kWh/Go) | 29.8 | 1.55 | 11.2 à 21.3 | 4.26 à 8.13 |
+| haut (0.05 kWh/Go) | 39.9 | 2.07 | 11.5 à 21.6 | 4.28 à 8.15 |
 
 Le transfert pèse peu dans le cloud (quelques Go). En local, le téléchargement des modèles est un coût unique qui devient notable avec l'intensité haute (0,05 kWh/Go), mais il sert à tous les livres futurs.
 
 ## 9. Amortissement de la machine complète (1357 €)
 
-Le matériel est compté 1357 € (prix réels payés par l'auteur, parfois d'occasion récente), **composant par composant** : chacun a sa propre usure et sa propre obsolescence, donc sa propre durée de vie. On amortit chaque composant linéairement sur sa durée, puis on impute au projet la part correspondant à ses heures de calcul. Le projet totalise **102 h de calcul** (images, LoRA, essais, texte, nuits d'entraînement comprises) réparties sur 19 jours (du 6 au 24 novembre 2026), soit 5.4 h par jour en moyenne.
+Le matériel est compté 1357 € (prix réels payés par l'auteur, parfois d'occasion récente), **composant par composant** : chacun a sa propre usure et sa propre obsolescence, donc sa propre durée de vie. On amortit chaque composant linéairement sur sa durée, puis on impute au projet la part correspondant à ses heures de calcul. Le projet totalise **124 h de calcul** (images, LoRA, essais, texte, nuits d'entraînement comprises) réparties sur 26 jours (du 6 novembre au 1er décembre 2026), soit 4.8 h par jour en moyenne.
 
 Le coût par heure de calcul dépend de la durée de vie de chaque composant et du rythme d'usage de la machine sur cette durée (non connu : elle sert aussi à autre chose, et le projet va ralentir une fois les livres faits). Référence : 4 h de calcul par jour.
 
 | Composant | Prix | Durée comptable / garantie constructeur (référence) / estimation ambitieuse | Coût par heure de calcul (référence) | Part du projet (référence) |
 |---|---|---|---|---|
-| Carte graphique (RTX 5070) | 400 € | 3 / 3 / 8 ans | 0.091 €/h | 9.3 € |
-| Processeur (Core Ultra 7 265K) | 290 € | 3 / 3 / 8 ans | 0.066 €/h | 6.8 € |
-| Mémoire vive (Corsair Vengeance 2x32 Go DDR5) | 217 € | 3 / 3 / 10 ans | 0.050 €/h | 5.1 € |
-| Carte mère (Gigabyte B860 AORUS ELITE WIFI7 ICE) | 160 € | 3 / 3 / 8 ans | 0.037 €/h | 3.7 € |
-| Boîtier (Corsair 4000D) | 100 € | 3 / 2 / 8 ans | 0.034 €/h | 3.5 € |
-| Alimentation (MSI 850 W Gold) | 90 € | 3 / 10 / 10 ans | 0.006 €/h | 0.6 € |
-| SSD NVMe (Samsung 990 PRO 1 To) | 100 € | 3 / 5 / 8 ans | 0.014 €/h | 1.4 € |
-| **Total** | **1357 €** | | **0.298 €/h** | **30.5 €** |
+| Carte graphique (RTX 5070) | 400 € | 3 / 3 / 8 ans | 0.091 €/h | 11.4 € |
+| Processeur (Core Ultra 7 265K) | 290 € | 3 / 3 / 8 ans | 0.066 €/h | 8.2 € |
+| Mémoire vive (Corsair Vengeance 2x32 Go DDR5) | 217 € | 3 / 3 / 10 ans | 0.050 €/h | 6.2 € |
+| Carte mère (Gigabyte B860 AORUS ELITE WIFI7 ICE) | 160 € | 3 / 3 / 8 ans | 0.037 €/h | 4.5 € |
+| Boîtier (Corsair 4000D) | 100 € | 3 / 2 / 8 ans | 0.034 €/h | 4.3 € |
+| Alimentation (MSI 850 W Gold) | 90 € | 3 / 10 / 10 ans | 0.006 €/h | 0.8 € |
+| SSD NVMe (Samsung 990 PRO 1 To) | 100 € | 3 / 5 / 8 ans | 0.014 €/h | 1.7 € |
+| **Total** | **1357 €** | | **0.298 €/h** | **37.1 €** |
 
 Fourchette selon les durées de vie et le rythme d'usage (même rythme que le projet, 4 h par jour, 2 h par jour) :
 
 | Rythme de calcul de la machine | Durée comptable (3 ans partout) | Garantie constructeur (référence) | Estimation ambitieuse (haut des guides) |
 |---|---|---|---|
-| même rythme que le projet (5.4 h/j) | 0.23 €/h, soit 24 € pour le projet | 0.22 €/h, soit 23 € pour le projet | 0.08 €/h, soit 8 € pour le projet |
-| 4 h par jour (4.0 h/j) | 0.31 €/h, soit 32 € pour le projet | 0.30 €/h, soit 30 € pour le projet | 0.11 €/h, soit 11 € pour le projet |
-| 2 h par jour (2.0 h/j) | 0.62 €/h, soit 63 € pour le projet | 0.60 €/h, soit 61 € pour le projet | 0.22 €/h, soit 23 € pour le projet |
+| même rythme que le projet (4.8 h/j) | 0.26 €/h, soit 32 € pour le projet | 0.25 €/h, soit 31 € pour le projet | 0.09 €/h, soit 12 € pour le projet |
+| 4 h par jour (4.0 h/j) | 0.31 €/h, soit 39 € pour le projet | 0.30 €/h, soit 37 € pour le projet | 0.11 €/h, soit 14 € pour le projet |
+| 2 h par jour (2.0 h/j) | 0.62 €/h, soit 77 € pour le projet | 0.60 €/h, soit 74 € pour le projet | 0.22 €/h, soit 28 € pour le projet |
 
-**Valeur de référence retenue : garantie constructeur de chaque composant, 4 h de calcul par jour, soit 30 € pour le projet** (fourchette 8 à 63 €). **Estimation ambitieuse (durées de vie réelles probables, haut des guides) : 11 € pour le projet.** En ajoutant l'amortissement à l'électricité (4.05 € TTC), le local coûte **35 € TTC** contre 81 € (cloud A, API) et 53 à 97 € (cloud B). L'amortissement pèse donc bien plus que l'électricité dans le coût du local (88 % du total), et le local reste moins cher que le cloud sur ce projet.
+**Valeur de référence retenue : garantie constructeur de chaque composant, 4 h de calcul par jour, soit 37 € pour le projet** (fourchette 12 à 77 €). **Estimation ambitieuse (durées de vie réelles probables, haut des guides) : 14 € pour le projet.** En ajoutant l'amortissement à l'électricité (4.61 € TTC), le local coûte **42 € TTC** contre 98 € (cloud A, API) et 64 à 112 € (cloud B). L'amortissement pèse donc bien plus que l'électricité dans le coût du local (89 % du total), et le local reste moins cher que le cloud sur ce projet.
 
 **D'où viennent les durées (chacune a une source, aucune n'est estimée au jugé).** *Garantie constructeur* (référence) : durée que le constructeur s'engage à couvrir, donc une **borne basse** de la vie réelle, non la vie elle-même. Carte graphique : 3 ans chez les partenaires de la RTX 5070 (pages de revendeurs : ASUS, MSI, PNY, Gigabyte). Processeur : 3 ans, politique de garantie Intel des processeurs en boîte. Carte mère : 3 ans (un seul revendeur, à confirmer chez Gigabyte). SSD Samsung 990 PRO 1 To : 5 ans ou 600 To écrits (fiche technique Samsung) ; l'usage de ce projet reste très loin de 600 To. Alimentation MSI 850 W Gold : 10 ans pour la gamme MAG A850GL (modèle exact à confirmer). Boîtier Corsair 4000D : 2 ans pour la gamme. Mémoire Corsair : garantie à vie limitée, donc sans durée chiffrée : on retient les 3 ans comptables. *Durée comptable* : 3 ans pour un ordinateur, convention donnée par des cabinets comptables (la doctrine fiscale officielle n'a pas été vérifiée). *Estimation ambitieuse* (vie réelle probable, sources plus faibles : guides grand public, pas d'étude) : carte graphique 8 ans (haut de la fourchette de 5 à 8 ans de Digital Trends) ; mémoire 10 ans (Digital Trends et BGR : on la remplace pour obsolescence bien avant sa panne) ; alimentation 10 ans (haut de la fourchette de 5 à 10 ans de BGR, aussi sa garantie) ; processeur, carte mère, boîtier et SSD 8 ans, haut de la fourchette de 3 à 8 ans que HP donne pour un ordinateur de bureau entier (aucune source propre à ces composants). Pour le SSD, l'usure ne limite pas la durée : 600 To en 5 ans correspondent à environ 330 Go écrits par jour, très au-delà du projet ; c'est l'obsolescence qui compte. Une seule source, peu fiable, annonce des SSD qui dépassent 20 fois leur endurance : écartée. Aucune étude solide ne donne la durée de vie d'une carte grand public sous charge d'entraînement ; une durée de 1 à 3 ans attribuée à un architecte de Google pour les GPU de datacenter n'est pas vérifiée. L'obsolescence compte autant que l'usure : 12 Go de VRAM seront dépassés avant que la carte soit hors d'usage, ce qui plaide pour ne pas allonger la durée de la carte graphique.
 
@@ -228,12 +233,12 @@ Chaque limite indique son effet sur les résultats : **sous-estime** (le vrai ch
 
 ### Comptage des images et du texte
 
-- **Seules les images présentes sur le disque ou dans un journal sont comptées.** Les images générées puis supprimées, ou écrasées par une relance de même nom, ne laissent pas de trace, sauf pour l'histoire 1 (21 images retrouvées dans les journaux de relance). Pour les histoires 2 et 3, aucun journal de relance n'existe. *Sous-estime, en local comme dans le cloud.*
+- **Seules les images présentes sur le disque ou dans un journal sont comptées.** Les images générées puis supprimées, ou écrasées par une relance de même nom, ne laissent pas de trace, sauf pour l'histoire 1 (21 images retrouvées dans les journaux de relance). Pour les histoires suivantes, les relances écrasées ne sont pas retrouvées. *Sous-estime, en local comme dans le cloud.*
 - **Non comptés** : les essais d'anneau et d'yeux du personnage 4, les échecs d'entraînement (coupure de courant au pas 494 du premier LoRA du personnage 1, run du personnage 2 raté). *Sous-estime.*
-- **8 images de l'histoire 2 sans durée enregistrée** sont comptées à la durée moyenne des autres. *Incertain, faible effet.*
-- **Les images « utilisées » (37) sont comptées d'après les fichiers de provenance** : une image propre à un enfant compte une fois, et les éléments d'une composition ne comptent pas. Le LoRA n'a servi que pour 3 images de livre, donc tout coût par image de LoRA est très sensible à ce petit nombre. *Incertain.*
-- **Texte** : seuls les appels journalisés sont comptés (5 132), le classement en production ou mise au point repose sur le dossier du journal, les tokens de réflexion des modèles ne sont pas comptés, et les tokens sont estimés à 3,5 caractères. *Sous-estime côté tokens, incertain côté classement.*
-- **Scénario sans LoRA** : les 3 images de remplacement sont comptées au coût moyen d'une image des livres, mais certaines images de LoRA sont peut-être déjà comptées dans les images des livres. Il suppose aussi que des photos adaptées auraient existé pour ces scènes. *Surestime légèrement.*
+- **Les images sans durée enregistrée** (surtout histoires 2, 5 et couvertures) sont comptées à la durée moyenne des autres. *Incertain, faible effet.*
+- **Les images « utilisées » (94) sont comptées d'après les fichiers de provenance** : une image propre à un enfant compte une fois, et les éléments d'une composition ne comptent pas. Les LoRA n'ont servi directement qu'à 10 images de livre, donc tout coût par image de LoRA est très sensible à ce petit nombre. *Incertain.*
+- **Texte** : seuls les appels journalisés sont comptés (7112), le classement en production ou mise au point repose sur le dossier du journal, les tokens de réflexion des modèles ne sont pas comptés, et les tokens sont estimés à 3,5 caractères. *Sous-estime côté tokens, incertain côté classement.*
+- **Scénario sans LoRA** : les 10 images de remplacement sont comptées au coût moyen d'une image des livres, mais certaines images de LoRA sont peut-être déjà comptées dans les images des livres. Il suppose aussi que des photos adaptées auraient existé pour ces scènes. *Surestime légèrement.*
 
 ### Hypothèses du cloud
 
@@ -299,9 +304,9 @@ Mesures du projet : `sorties/energie/images_h3.csv` et `texte_h3.csv` (échantil
 | CO2, réseau américain (384 g/kWh) | 0.025 à 0.35 kg | lieu des serveurs d'Anthropic non précisé |
 | CO2, comptabilité « marché » de Google (0,03 g par requête) | 8 g (borne basse seulement) | n'existe pas pour Claude |
 | Équivalent en tarif API (jamais payé : forfait) | 11.8 $ HT, soit 12.8 € TTC | 2 $/Mtok hors cache, 0,10 $ lecture de cache, 2,50 $ écriture de cache, 10 $ sortie (Sonnet 5.5, page d'Anthropic lue) |
-| Part du total local du bilan | 0.3 à 4 % de l'énergie (20.2 kWh) | |
-| Part de l'usage seul (images et texte livrés) | 5 à 68 % de 1334 Wh | |
+| Part du total local du bilan | 0.3 à 4 % de l'énergie (23.0 kWh) | |
+| Part de l'usage seul (images et texte livrés) | 2 à 27 % de 3372 Wh | |
 
-À titre de comparaison seulement (ces chiffres ne sont dans aucun total du projet) : cette mission représenterait, selon l'hypothèse, de l'ordre de 0.3 % à 4 % de l'énergie de tout le travail local qu'elle chiffre : non négligeable face à l'usage seul (la production des livres), mais faible face à la mise au point. Pour mémoire, l'ensemble des sessions du projet (3 semaines d'orchestration et de scripts) compte 4557 appels et 3.9 M de tokens produits, soit une énergie de 1.1 kWh (borne basse) à 15 kWh (borne haute) : l'orchestration par Claude Code, exclue du bilan comme identique dans les deux scénarios, pèse potentiellement autant que tout le calcul local ; ce chiffre est à citer, avec la même réserve sur l'hypothèse.
+À titre de comparaison seulement (ces chiffres ne sont dans aucun total du projet) : cette mission représenterait, selon l'hypothèse, de l'ordre de 0.3 % à 4 % de l'énergie de tout le travail local qu'elle chiffre : non négligeable face à l'usage seul (la production des livres), mais faible face à la mise au point. Pour mémoire, l'ensemble des sessions du projet (près de 4 semaines d'orchestration et de scripts) compte 5885 appels et 5.0 M de tokens produits, soit une énergie de 1.4 kWh (borne basse) à 20 kWh (borne haute) : l'orchestration par Claude Code, exclue du bilan comme identique dans les deux scénarios, pèse potentiellement autant que tout le calcul local ; ce chiffre est à citer, avec la même réserve sur l'hypothèse.
 
 Autres éléments de la mission, non chiffrés : les recherches web (énergie des moteurs de recherche, non mesurable), les exécutions de `bilan_energie.py` (quelques secondes de processeur chacune, environ 0,01 kWh au total), le PC allumé pendant la session (déjà allumé sans elle, donc part marginale négligeable) et le trafic réseau de la session.

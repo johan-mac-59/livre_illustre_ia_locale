@@ -1,5 +1,5 @@
 {
- "genere": "2026-11-25",
+ "genere": "2026-12-01",
  "parametres": {
   "GPU_W": 201.0,
   "CPU_W": 27.1,
@@ -87,7 +87,90 @@
    ]
   ],
   "MATERIEL_EUR": 1357.0,
-  "JOURS_PROJET": 19,
+  "JOURS_PROJET": 26,
+  "HISTOIRES": [
+   [
+    "histoire 1",
+    [
+     "scenes_histoire_1"
+    ],
+    [
+     "histoire 1"
+    ],
+    0
+   ],
+   [
+    "histoire 2",
+    [
+     "scenes_histoire_2"
+    ],
+    [
+     "histoire 2"
+    ],
+    0
+   ],
+   [
+    "histoire 3",
+    [
+     "scenes_histoire_3"
+    ],
+    [
+     "histoire 3"
+    ],
+    0
+   ],
+   [
+    "histoire 4",
+    [
+     "scenes_histoire_4"
+    ],
+    [
+     "histoire 4"
+    ],
+    0
+   ],
+   [
+    "histoire 5",
+    [
+     "scenes_histoire_5"
+    ],
+    [
+     "histoire 5"
+    ],
+    0
+   ],
+   [
+    "histoire 6",
+    [
+     "scenes_histoire_6"
+    ],
+    [
+     "histoire 6"
+    ],
+    0
+   ],
+   [
+    "histoire 7",
+    [
+     "scenes_histoire_7",
+     "scenes_histoire_7"
+    ],
+    [
+     "histoire 7"
+    ],
+    0
+   ],
+   [
+    "image du titre et couvertures",
+    [
+     "scenes_titre",
+     "couverture"
+    ],
+    [],
+    3
+   ]
+  ],
+  "NB_HISTOIRES": 7,
   "RUNPOD_H100": 3.99,
   "H100_W": 700.0,
   "PUE": 1.2,
@@ -113,14 +196,14 @@
    "central": 0.02,
    "haut": 0.05
   },
-  "NB_IMAGES_LORA": 3,
+  "NB_IMAGES_LORA": 10,
   "ELEMENTS": [
    "element_b_provenance.json",
    "element_a_provenance.json"
   ],
   "LORA_EN_LIVRE": {
-   "personnage 1": 1,
-   "personnage 2": 1,
+   "personnage 1": 5,
+   "personnage 2": 5,
    "personnage 3": 1,
    "personnage 4": 1
   },
@@ -195,12 +278,44 @@
   "scenes_histoire_3": {
    "images": 66,
    "secondes": 4575.600000000001
+  },
+  "scenes_histoire_4": {
+   "images": 57,
+   "secondes": 4631.8
+  },
+  "scenes_histoire_5": {
+   "images": 98,
+   "secondes": 6176.699999999996
+  },
+  "scenes_histoire_6": {
+   "images": 35,
+   "secondes": 4889.900000000001
+  },
+  "scenes_histoire_7": {
+   "images": 38,
+   "secondes": 4554.400000000001
+  },
+  "scenes_histoire_7": {
+   "images": 21,
+   "secondes": 2766.7999999999993
+  },
+  "scenes_titre": {
+   "images": 4,
+   "secondes": 352.49999999999994
+  },
+  "couverture": {
+   "images": 45,
+   "secondes": 6340.049999999998
   }
  },
  "images_utilisees": {
   "histoire 1": 8,
   "histoire 2": 10,
-  "histoire 3": 19
+  "histoire 3": 19,
+  "histoire 4": 16,
+  "histoire 5": 23,
+  "histoire 6": 8,
+  "histoire 7": 7
  },
  "essais_images_histoire_1": {
   "images": 30,
@@ -211,16 +326,16 @@
  },
  "texte": {
   "production": {
-   "appels": 399,
-   "secondes": 5179.500000000003,
-   "tokens_entree": 157024.28571428586,
-   "tokens_sortie": 49709.428571428514
+   "appels": 777,
+   "secondes": 13779.899999999994,
+   "tokens_entree": 389537.42857142823,
+   "tokens_sortie": 104785.7142857141
   },
   "mise au point": {
-   "appels": 4733,
-   "secondes": 71812.20000000026,
-   "tokens_entree": 1480492.000000064,
-   "tokens_sortie": 488759.71428571513
+   "appels": 6335,
+   "secondes": 113090.60000000005,
+   "tokens_entree": 2214365.7142856475,
+   "tokens_sortie": 822468.5714285698
   }
  },
  "mission": {
@@ -234,50 +349,51 @@
   }
  },
  "sessions_projet": {
-  "appels": 4557,
+  "appels": 5885,
   "tokens": {
-   "appels": 4557,
-   "entree": 12338,
-   "cache_lu": 1356939380,
-   "cache_ecrit": 9755707,
-   "sortie": 3865045
+   "appels": 5885,
+   "entree": 15978,
+   "cache_lu": 1780244450,
+   "cache_ecrit": 12822063,
+   "sortie": 4993049
   }
  },
  "cles": {
-  "genere": "2026-11-25",
-  "kwh_local": 20.234842236169,
-  "eur_elec": 4.048991931457417,
-  "eur_amort": 30.477571528046585,
-  "eur_amort_ambitieux": 11.355466354985762,
-  "eur_local": 34.526563459504004,
-  "co2_local": 1.052211796280788,
-  "eur_cloud_a": 81.26780972972988,
+  "genere": "2026-12-01",
+  "kwh_local": 23.01802651811344,
+  "eur_elec": 4.6059071062745,
+  "eur_amort": 37.059674445347426,
+  "eur_amort_ambitieux": 13.80785493042335,
+  "eur_local": 41.665581551621926,
+  "co2_local": 1.1969373789418989,
+  "eur_cloud_a": 97.70848555984537,
   "eur_cloud_b": [
-   53.02777718106954,
-   96.69369057835516
+   63.77047547740128,
+   111.88651944901122
   ],
   "kwh_cloud": [
-   9.735042082629306,
-   18.751604165258613
+   11.076846457629305,
+   21.158012915258613
   ],
   "co2_cloud": [
-   3.7382561597296537,
-   7.200615999459307
+   4.2535090397296536,
+   8.124676959459308
   ],
-  "part_entrainement": 61.77305018794416,
-  "part_mise_au_point": 93.4087625056585,
-  "kwh_usage": 1.3337265083912204,
-  "eur_usage": 0.2668786743290832,
-  "usage_par_histoire_wh": 444.5755027970735,
-  "eur_usage_cloud": 8.198532818532819,
-  "eur_sans_lora_local": 0.5634954874482666,
-  "eur_sans_lora_cloud": 18.29875202337487,
-  "part_lora": 86.08306716863625,
-  "images_generees": 1358,
-  "images_livre": 37,
-  "images_lora": 3,
-  "heures_calcul": 102.37098412027918,
-  "appels_texte": 5132,
+  "part_entrainement": 54.30387023042006,
+  "part_mise_au_point": 85.35232226256224,
+  "kwh_usage": 3.37160634589122,
+  "eur_usage": 0.6746584298128331,
+  "usage_par_histoire_wh": 481.6580494130314,
+  "histoires": 7,
+  "eur_usage_cloud": 19.44479135135134,
+  "eur_sans_lora_local": 1.1667649590910953,
+  "eur_sans_lora_cloud": 36.004264743284146,
+  "part_lora": 74.66807444940338,
+  "images_generees": 1656,
+  "images_livre": 94,
+  "images_lora": 10,
+  "heures_calcul": 124.47958134250133,
+  "appels_texte": 7112,
   "machine_eur": 1357.0,
   "co2_transfert_local": 0.35048,
   "mission_wh": [
