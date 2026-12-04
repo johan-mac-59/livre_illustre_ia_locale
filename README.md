@@ -18,10 +18,10 @@
 ## 📌 Présentation
 
 ### 🎯 Le défi
-Faire un livre pour chaque enfant d'une famille, avec leurs vraies histoires et leurs vrais visages dessinés, sans envoyer une seule photo à un service en ligne, et sans surveiller chaque étape.
+Faire un livre pour chaque enfant d'une famille, avec leurs vraies histoires et leurs vrais visages dessinés, sans envoyer une seule photo à un service en ligne, en automatisant le plus d'étapes possible.
 
 ### 🛠️ La solution
-Une chaîne de modèles locaux où chaque rôle a sa consigne (scénariste, correcteur, réécrivain, relecteur, concepteur visuel, contrôleurs d'images). Chaque dessin passe par un **cadre de contrôle auto-régulé** : génération, contrôles automatiques (détails du personnage, mains, texte, taille relative), nouvelle graine si un contrôle échoue, rapport honnête des défauts persistants. Le but est un livre complet de bout en bout, que l'humain valide à la fin plutôt qu'étape par étape.
+Une chaîne de modèles locaux où chaque rôle a sa consigne (scénariste, correcteur, réécrivain, relecteur, concepteur visuel, contrôleurs d'images). Un **cadre de contrôle auto-régulé** peut vérifier les dessins : génération, contrôles automatiques (détails du personnage, mains, texte, taille relative), nouvelle graine si un contrôle échoue, rapport honnête des défauts persistants. Pour ces deux premiers livres, l'humain est resté aux commandes : relecture et validation des textes, choix des illustrations. L'objectif à terme est un livre produit de bout en bout et validé seulement à la fin.
 
 ### 💡 Ce qui la distingue
 - **Local d'abord** : aucun texte ni aucune image personnelle ne passe par le cloud.
