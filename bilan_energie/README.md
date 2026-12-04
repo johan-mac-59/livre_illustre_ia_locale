@@ -17,4 +17,4 @@ Ces chiffres sont des **minimums** reposant sur des hypothèses explicites pour 
 - [donnees_calcul.json](donnees_calcul.json) : données agrégées et paramètres qui ont servi au calcul
 - [METHODE.md](METHODE.md) : comment refaire, poursuivre et dupliquer le bilan
 
-Aucune donnée personnelle : les personnes sont désignées « personnage 1 à 4 » et les histoires « histoire 1 à 7 ».
+Aucune donnée personnelle : les personnes sont désignées « personnage 1 à 4 » et les histoires « histoire 1 à 7 » (sept en tout : cinq communes aux deux livres, et une sixième propre à chacun).

@@ -47,13 +47,13 @@ Une chaîne de modèles locaux où chaque rôle a sa consigne (scénariste, corr
 
 ## 📊 Résultat du bilan énergie
 
-Le même travail (4 modèles de visages entraînés, plus de 1 300 images, plus de 5 000 appels de texte, deux livres de trois histoires) fait en local puis chiffré dans le cloud :
+Le même travail (4 modèles de visages entraînés, 1 656 images, 7 112 appels de modèles de texte, deux livres de six histoires chacun) fait en local puis chiffré dans le cloud :
 
 | | Local | Cloud |
 |---|---|---|
-| Coût TTC | **35 €** (11 € d'amortissement avec des durées de vie ambitieuses) | **81 €** en API, **53 à 97 €** en GPU loué |
-| Énergie | 20,2 kWh | 9,7 à 18,8 kWh |
-| CO2 | 1,05 kg (réseau français) | 3,7 à 7,2 kg (réseau américain supposé) |
+| Coût TTC | **42 €** (4,61 € d'électricité + 37 € d'amortissement de la machine ; 14 € d'amortissement avec des durées de vie plus ambitieuses) | **98 €** en API, **64 à 112 €** en GPU loué |
+| Énergie | 23,0 kWh | 11,1 à 21,2 kWh |
+| CO2 | 1,20 kg (réseau français) | 4,3 à 8,1 kg (réseau américain supposé) |
 
 Ces chiffres reposent sur des hypothèses explicites, détaillées avec leurs sources et leurs limites dans [le rapport](bilan_energie/).
 
