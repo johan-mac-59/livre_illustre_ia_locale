@@ -56,7 +56,7 @@ Commande, plan et texte sont dans [exemples/renard/](exemples/renard/). Ci-desso
 
 ![Les neuf dessins de l'essai](exemples/renard/dessins.jpg)
 
-**Limites** : un essai de 3 pages (environ 40 minutes de calcul), pas encore un livre entier produit par cette chaîne ; les dessins ne sont pas contrôlés automatiquement.
+**Limites** : un essai de 3 pages (environ 40 minutes de calcul), pas encore un livre entier produit par cette chaîne ; les dessins ne sont pas contrôlés automatiquement. Le principal défi est de garder les personnages et les objets stables d'un plan à l'autre : la fiche seule n'y suffit pas toujours (la lanterne change de forme d'un dessin à l'autre).
 
 ---
 
