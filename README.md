@@ -54,6 +54,30 @@ python pipeline_histoire.py exemples/renard --plan-valide
 
 Commande, plan et texte sont dans [exemples/renard/](exemples/renard/). Ci-dessous, une page par ligne et une graine par colonne, sans retouche ni tri. Tout n'est pas juste : en bas au milieu, il y a deux renards.
 
+#### La Petite Fille et la Lanterne Magique
+
+Le texte tel que sorti de la chaîne, avec un dessin par page choisi parmi les trois ([version PDF](exemples/renard/histoire.pdf)).
+
+**Page 1**
+
+<img src="exemples/renard/page1.jpg" width="600" alt="Page 1">
+
+Une petite fille se promène près d'un étang. Elle a les cheveux roux et de grandes lunettes rondes. Le soleil se couche. Les étoiles apparaissent. Soudain, elle voit un éclat dans l'herbe. Elle s'approche. C'est une lanterne en laiton. « Oh ! » dit-elle. « Une belle lanterne ! » Elle la ramasse. La lanterne est froide. Elle est lisse. La petite fille la regarde. Elle se demande comment elle est arrivée là.
+
+**Page 2**
+
+<img src="exemples/renard/page2.jpg" width="600" alt="Page 2">
+
+La petite fille entend un bruit. Elle se retourne. Un renard roux est là. « Bonjour ! » dit le renard. « Tu veux allumer ta lanterne ? » La petite fille hoche la tête. Le renard frotte une allumette. La flamme s'allume. Il approche la flamme de la lanterne. La mèche prend feu. « Regarde ! » dit le renard. La flamme danse doucement. La petite fille sourit. « C'est beau ! » dit-elle.
+
+**Page 3**
+
+<img src="exemples/renard/page3.jpg" width="600" alt="Page 3">
+
+La petite fille et le renard regardent la lanterne. Des points lumineux apparaissent. « Des lucioles ! » s'exclame la petite fille. Les lucioles dansent autour d'eux. Elles font comme de petites étoiles. « C'est magique ! » dit le renard. La petite fille rit. Elle est très contente. Le renard aussi. Ils sont heureux ensemble.
+
+#### Tous les dessins
+
 ![Les neuf dessins de l'essai](exemples/renard/dessins.jpg)
 
 **Limites** : un essai de 3 pages (environ 40 minutes de calcul), pas encore un livre entier produit par cette chaîne ; les dessins ne sont pas contrôlés automatiquement. Le principal défi est de garder les personnages et les objets stables d'un plan à l'autre : la fiche seule n'y suffit pas toujours (la lanterne change de forme d'un dessin à l'autre).
