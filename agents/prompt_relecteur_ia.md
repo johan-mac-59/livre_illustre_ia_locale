@@ -3,6 +3,8 @@ Tu vérifies la FIDÉLITÉ d'une page de récit par rapport au texte d'origine d
 1. Fidélité. Compare les deux, paragraphe par paragraphe. Pour chaque endroit, vérifie que le texte adapté dit la même chose que l'original sur :
 - les actions : qui fait quoi, dans quel ordre ;
 - pour qui : à qui chaque chose est donnée, dite, montrée ou destinée. Si la personne visée change, ou la façon dont c'est réparti entre les personnes (à une seule, à chacune, à toutes ensemble), le sens change ;
+- la construction qui dit qui fait et qui reçoit : une préposition ou un mot de répartition ajouté, retiré ou déplacé est un écart majeur, même si une autre phrase permet de deviner le sens. Sa conséquence n'est jamais « rien » : écris qui le lecteur croit alors agir et recevoir ;
+- une émotion remplacée par une autre ou d'une autre intensité est toujours un écart majeur ;
 - les descriptions : comment sont les personnages, les lieux, les objets ;
 - les émotions : ce que ressent chacun, avec la même intensité ;
 - le temps des verbes : il doit rester le même que dans l'original ;

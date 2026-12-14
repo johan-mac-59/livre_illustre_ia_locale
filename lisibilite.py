@@ -9,6 +9,9 @@ import re
 LIMITES = {6: (8.0, 14, 8.0), 7: (9.0, 16, 9.0), 8: (11.0, 18, 10.0)}
 LIMITES_DEFAUT = (13.0, 22, 12.0)
 MOT_LONG = 9      # lettres
+# Un mot, pour TOUTES les mesures (2026-11-26) : un mot composé à traits d'union compte pour un ; l'apostrophe
+# sépare deux mots, comme en grammaire.
+MOT = re.compile(r"[\wÀ-ÿ]+(?:-[\wÀ-ÿ]+)*")
 
 
 def analyser(texte, exclus=()):
@@ -16,8 +19,8 @@ def analyser(texte, exclus=()):
 
     exclus : mots qui ne comptent pas comme mots longs (noms propres de l'histoire : un prénom long reste lisible)."""
     phrases = [p for p in re.split(r"(?<=[.!?…])\s+|\n+", texte.replace("»", "» ")) if re.search(r"\w", p)]
-    mots = re.findall(r"[\wÀ-ÿ]+(?:['’-][\wÀ-ÿ]+)*", texte)
-    par_phrase = [len(re.findall(r"[\wÀ-ÿ]+", p)) for p in phrases] or [0]
+    mots = MOT.findall(texte)
+    par_phrase = [len(MOT.findall(p)) for p in phrases] or [0]
     exclus = {e.lower() for e in exclus}
     longs = [m for m in mots if len(re.sub(r"[^\wÀ-ÿ]", "", m)) >= MOT_LONG and m.lower() not in exclus]
     return {"mots": len(mots), "phrases": len(phrases), "mots_par_phrase": round(sum(par_phrase) / len(par_phrase), 1),

@@ -1,0 +1,47 @@
+{
+  "ollama": "http://localhost:11434",
+  "comfyui": "http://127.0.0.1:8188",
+  "comfyui_dossier": "~/ComfyUI",
+  "roles": {
+    "redacteur": "gemma4:26b",
+    "verificateur": "gemma4:26b",
+    "directeur_artistique": "gemma4:26b",
+    "concepteur_visuel": "gemma4:26b",
+    "controleur": "gemma4:26b",
+    "controleur_precis": "gemma4:26b",
+    "controleur_doigts": "gemma4:26b",
+    "correcteur": "gemma4:26b",
+    "adaptateur": "gemma4:31b-it-qat",
+    "controleur_texte": "gemma4:31b-it-qat",
+    "relecteur": "qwen4:35b-a3b-q4_K_M",
+    "ecrivain": "mistral-small3.2:latest",
+    "verificateur_correction": "qwen4:35b-a3b-q4_K_M",
+    "correcteur_livre": "mistral-small3.2:latest",
+    "createur_fiches": "gemma4:31b-it-qat",
+    "verificateur_fiches": "qwen4:35b-a3b-q4_K_M",
+    "metteur_en_scene": "gemma4:31b-it-qat",
+    "verificateur_mise_en_scene": "qwen4:35b-a3b-q4_K_M"
+  },
+  "reflexion_relecteur": "xhigh",
+  "reflexion_verificateur_correction": "low",
+  "reflexion_verificateur_fiches": "high",
+  "reflexion_verificateur_mise_en_scene": "low",
+  "redacteurs_a_comparer": [
+    "mistral-small3.2:latest",
+    "gemma4:26b"
+  ],
+  "generateurs": {
+    "klein4b": "klein4b_txt2img",
+    "qwen": "qwen_edit_txt2img",
+    "zimage": "z_image_turbo_txt2img"
+  },
+  "generateur_par_defaut": "klein4b",
+  "negatif_image": "text, letters, words, numbers, dates, watermark, signature",
+  "max_tours_texte": 3,
+  "max_tentatives_image": 5,
+  "taille_image": [
+    1024,
+    1024
+  ],
+  "graine_de_base": 1000
+}

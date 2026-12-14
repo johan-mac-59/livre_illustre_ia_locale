@@ -11,7 +11,7 @@
 
 **Générateur de livres illustrés pour enfants, tournant entièrement en local sur une carte graphique grand public (12 Go de VRAM).** Texte écrit ou adapté par des modèles de langage locaux, dessins par des modèles d'image locaux, contrôles automatiques de chaque image, mise en page d'un livre imprimable. Le projet part de souvenirs de famille réels : c'est la raison du « local », car ni les photos, ni les textes, ni les visages appris ne quittent la machine.
 
-**Première publication partielle** · 📊 **[Bilan énergie : local contre cloud](bilan_energie/)**
+**Nouveau : [un pipeline qui va d'une commande de quelques lignes aux dessins](#-de-la-commande-aux-dessins)** · 📊 **[Bilan énergie : local contre cloud](bilan_energie/)**
 
 ---
 
@@ -30,11 +30,45 @@ Une chaîne de modèles locaux où chaque rôle a sa consigne (scénariste, corr
 
 ---
 
+## 🧩 De la commande aux dessins
+
+On décrit l'histoire voulue dans un fichier (âge, nombre de pages, personnages, points obligatoires, genre, ton), puis une commande enchaîne les étapes. Chaque création est suivie d'une vérification, par le code pour ce qui se compte et par un autre modèle pour ce qui se juge.
+
+| Étape | Créateur | Vérification |
+|---|---|---|
+| Plan page par page | Mistral Small 3.2 | **arrêt : un humain valide le plan** |
+| Écriture | Mistral Small 3.2 | code (longueur, lisibilité) et Qwen4 (récit) |
+| Correction | gemma4:26b | Qwen4 juge chaque correction, le code vérifie que rien n'est réécrit |
+| Fiches des personnages, objets et décors | gemma4:31b | code et Qwen4 |
+| Mise en scène (un moment cité mot pour mot par page) | gemma4:31b | code (la citation) et Qwen4 |
+| Dessins, trois graines par page | Qwen-Image 2.1 | aucune pour l'instant : un humain choisit |
+
+Une alerte qui subsiste après les corrections automatiques arrête le pipeline : un humain intervient avant l'étape suivante.
+
+```
+python pipeline_histoire.py exemples/renard
+python pipeline_histoire.py exemples/renard --plan-valide
+```
+
+### Exemple : une histoire inventée de 3 pages
+
+Commande, plan et texte sont dans [exemples/renard/](exemples/renard/). Ci-dessous, une page par ligne et une graine par colonne, sans retouche ni tri. Tout n'est pas juste : en bas au milieu, il y a deux renards.
+
+![Les neuf dessins de l'essai](exemples/renard/dessins.jpg)
+
+**Limites** : un essai de 3 pages (environ 40 minutes de calcul), pas encore un livre entier produit par cette chaîne ; les dessins ne sont pas contrôlés automatiquement.
+
+---
+
 ## 🚀 Contenu du dépôt
 
 | Dossier ou fichier | Contenu |
 |---|---|
 | **[bilan_energie/](bilan_energie/)** | Comparatif mesuré de l'énergie, du coût et du CO2 du travail local contre le cloud : rapport (PDF et Markdown), carrousel, données agrégées, méthode pour le refaire |
+| `pipeline_histoire.py` | Enchaîne les étapes, mesure l'énergie, s'arrête sur alerte |
+| `ecrivain.py`, `texte_auteur.py`, `correcteur.py` | Plan, écriture et correction du texte |
+| `fiches_recit.py`, `mise_en_scene.py`, `dessin_pages.py` | Fiches visuelles, mise en scène, dessins |
+| **[exemples/](exemples/)** | Une commande d'histoire inventée et ce qu'elle a produit |
 | **[agents/](agents/)** | Les consignes de chaque modèle, avec un fichier qui dit le rôle et l'état de chacune |
 | **[workflows/](workflows/)** | Les workflows ComfyUI (format API) des dessinateurs utilisés |
 | `llm.py` | Appels aux modèles de texte et de vision locaux (Ollama), avec journal d'appels |
@@ -61,13 +95,15 @@ Ces chiffres reposent sur des hypothèses explicites, détaillées avec leurs so
 
 ## 🔒 Ce qui n'est pas publié
 
-Les photos, les textes des histoires, les planches de personnages, les visages appris (LoRA) et les livres produits restent privés. Les modules qui contiennent encore des éléments propres aux personnages réels (entraînement de LoRA, planches, photos en dessins, mise en page) seront généralisés puis ajoutés. Les consignes de `agents/` peuvent donc citer des modules absents de ce dépôt.
+Les photos, les textes des histoires, les planches de personnages, les visages appris (LoRA) et les livres produits restent privés. Les modules qui contiennent encore des éléments propres aux personnages réels (entraînement de LoRA, planches, photos en dessins) seront généralisés puis ajoutés. Les consignes de `agents/` peuvent donc citer des modules absents de ce dépôt.
 
 ---
 
 ## 🖥️ Matériel et modèles
 
 Testé sur une RTX 5070 (12 Go de VRAM), un Core Ultra 7 265K et 64 Go de RAM. Les modèles ne sont pas fournis : leurs licences sont celles de leurs auteurs, et certaines interdisent l'usage commercial.
+
+Les réglages (modèle de chaque rôle, dossier de ComfyUI) sont dans `config.json`. Qwen-Image 2.1 est sous licence de recherche : usage commercial exclu sans licence à part.
 
 **Prérequis** : Python 3.13, [Ollama](https://ollama.com), [ComfyUI](https://github.com/comfyanonymous/ComfyUI), `pip install -r requirements.txt`.
 

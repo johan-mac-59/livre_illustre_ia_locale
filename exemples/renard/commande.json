@@ -1,0 +1,18 @@
+{
+ "age": 6,
+ "pages": 3,
+ "mots_par_page": 50,
+ "ordre": "chronologique",
+ "personnages": [
+  "une petite fille de six ans, aux cheveux roux et aux grandes lunettes rondes",
+  "un renard roux, son ami"
+ ],
+ "points": [
+  "La petite fille trouve une lanterne au bord d'un étang",
+  "Un renard l'aide à allumer la lanterne",
+  "Des lucioles viennent danser autour d'eux"
+ ],
+ "a_eviter": [],
+ "genre": "conte poétique pour un enfant de 6 ans",
+ "ton": "doux"
+}
