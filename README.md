@@ -54,6 +54,17 @@ python pipeline_histoire.py exemples/renard --plan-valide
 
 Commande, plan et texte sont dans [exemples/renard/](exemples/renard/). Ci-dessous, une page par ligne et une graine par colonne, sans retouche ni tri. Tout n'est pas juste : en bas au milieu, il y a deux renards.
 
+**La commande de départ** ([commande.json](exemples/renard/commande.json))
+
+| | |
+|---|---|
+| Âge du lecteur | 6 ans |
+| Longueur | 3 pages d'environ 50 mots |
+| Personnages | une petite fille de six ans, aux cheveux roux et aux grandes lunettes rondes ; un renard roux, son ami |
+| Points obligatoires | La petite fille trouve une lanterne au bord d'un étang ; Un renard l'aide à allumer la lanterne ; Des lucioles viennent danser autour d'eux |
+| Genre | conte poétique pour un enfant de 6 ans |
+| Ton | doux |
+
 #### La Petite Fille et la Lanterne Magique
 
 Le texte tel que sorti de la chaîne, avec un dessin par page choisi parmi les trois ([version PDF](exemples/renard/histoire.pdf)).
